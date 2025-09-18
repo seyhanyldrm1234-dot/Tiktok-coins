@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>TikTok Get Coins</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    header h1 img {
+      width: 28px;
+      height: 28px;
+
+ }
+
+    input {
+      display: block;
+      padding: 10px;
+      width: 250px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    h2 {
+      margin: 10px 0;
+    }
+
+    .coins {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      width: 300px;
+      margin: 20px auto;
+    }
+
+    .coin-option {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      gap: 6px;
+      transition: border 0.2s ease;
+    }
+
+    .coin-option img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .coin-option.selected {
+      border: 2px solid red;
+
+    }
+
+    .charging-btn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 12px 20px;
+      background: red;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 300px;
+    }
+
+    .payment {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .payment img {
+      height: 25px;
+    }
+
+    .popup,
+    .processing,
+    .completed,
+    .payment-page {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+
+   }
+
+    .popup-content,
+    .box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      text-align: center;
+    }
+
+    .coin-display {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .coin-display img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .numpad button {
+      padding: 15px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #f9f9f9;
+      cursor: pointer;
+
+  }
+
+    .total {
+      margin: 15px 0;
+      font-size: 16px;
+    }
+
+    .recharge-btn {
+      width: 100%;
+      padding: 12px;
+      background: red;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .visa-box {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-top: 10px;
+      gap: 10px;
+      position: relative;
+    }
+
+    .visa-box img {
+      height: 18px;
+    }
+
+    .red-dot {
+      width: 10px;
+      height: 10px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+      right: 10px;
+
+    }
+
+    .total-text {
+      margin-top: 8px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .hourglass {
+      width: 40px;
+      height: 40px;
+      margin: 10px auto;
+      animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Completed yazısını yeşil yap */
+    #completedText {
+      color: green;
+    }
+
+    /* Order summary yazılarını sola yasla */
+    #paymentPage .box p,
+    #paymentPage .box h2 {
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvViNWXGnMHluITv1mep9QSAEwLOqbKOTjk8PRmcge-w&s=10" alt="TikTok Logo">
+      TikTok
+    </h1>
+  </header>
+
+  <input type="text" id="username" placeholder="Enter username">
+  <h2>Get Coins</h2>
+
+  <div class="coins">
+    <div class="coin-option" onclick="selectCoins(70,0.85,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 70 - $0.85
+    </div>
+    <div class="coin-option" onclick="selectCoins(350,4.15,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 350 - $4.15
+    </div>
+    <div class="coin-option" onclick="selectCoins(700,8.29,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 700 - $8.29
+    </div>
+    <div class="coin-option" onclick="selectCoins(1400,16.49,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 1400 - $16.49
+    </div>
+    <div class="coin-option" onclick="selectCoins(3500,41.25,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 3500 - $41.25
+
+</div>
+    <div class="coin-option" onclick="selectCoins(7000,82.09,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 7000 - $82.09
+    </div>
+    <div class="coin-option" onclick="selectCoins(17500,205.19,this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> 17500 - $205.19
+    </div>
+    <div class="coin-option" onclick="openCustom()">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"> Custom
+    </div>
+  </div>
+
+  <button class="charging-btn" onclick="showPaymentPage()">Charging</button>
+
+  <div class="payment">
+    <span>Payment method:</span>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsIzWIyPA51NL2Ywat1BXcUtath1GTnul1wJX0jceoPw&s=10" alt="Visa">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGly1pGYd5OpEqrYrX0LFmBTgkmeiJ3SbY4aAbi8b1uA&s=10" alt="MasterCard">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYsLTCpyQRfdeTxQ31JXsmNr2MVVwI-QwQdrQ1-lqZ2HQnLvKewhz5OSk&s=10" alt="PayPal">
+  </div>
+
+  <!-- Custom Popup -->
+  <div class="popup" id="customPopup">
+    <div class="popup-content">
+      <h3>Custom Coins</h3>
+      <div class="coin-display">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gi2j-j5vPxbcCT3PkzYBFWGX9_ikBWEjmgC_yGjitg&s=10"><span id="customAmount">0</span>
+
+</div>
+      <div class="numpad">
+        <button onclick="addNumber(1)">1</button>
+        <button onclick="addNumber(2)">2</button>
+        <button onclick="addNumber(3)">3</button>
+        <button onclick="backspace()">←</button>
+        <button onclick="addNumber(4)">4</button>
+        <button onclick="addNumber(5)">5</button>
+        <button onclick="addNumber(6)">6</button>
+        <button onclick="addNumber(0,'000')">000</button>
+        <button onclick="addNumber(7)">7</button>
+        <button onclick="addNumber(8)">8</button>
+        <button onclick="addNumber(9)">9</button>
+        <button onclick="addNumber(0)">0</button>
+      </div>
+      <div class="total">Total $<span id="totalPrice">0.00</span></div>
+      <button class="recharge-btn" onclick="confirmCustom()">Recharge</button>
+    </div>
+  </div>
+
+  <!-- Processing -->
+  <div class="processing" id="processing">
+    <div class="box">
+      <svg class="hourglass" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+        <path d="M6 2h12v2a6 6 0 0 1-6 6 6 6 0 0 1-6-6V2z" />
+        <path d="M6 22h12v-2a6 6 0 0 0-6-6 6 6 0 0 0-6 6v2z" />
+      </svg>
+      <h3>Processing your payment...</h3>
+      <p id="timer">05:00</p>
+      <div class="total-text">Total: $<span id="processingTotal">0.00</span></div>
+    </div>
+  </div>
+
+<!-- Payment Page (Order Summary) -->
+  <div class="payment-page" id="paymentPage">
+    <div class="box">
+      <h2>Order Summary</h2>
+      <p><strong>Account:</strong> <span id="orderAccount"></span></p>
+      <p><strong>Coins:</strong> <span id="orderCoins"></span> - $<span id="orderPrice"></span></p>
+      <p><strong>Total:</strong> <b>$<span id="orderTotal"></span></b></p>
+      <div class="visa-box">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGly1pGYd5OpEqrYrX0LFmBTgkmeiJ3SbY4aAbi8b1uA&s=10" alt="Visa">
+        <span>**** **** **** 9788</span>
+        <div class="red-dot"></div>
+      </div>
+      <div class="visa-box">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsIzWIyPA51NL2Ywat1BXcUtath1GTnul1wJX0jceoPw&s=10" alt="Visa">
+        <span>**** **** **** 2194</span>
+      </div>
+      <button onclick="continuePayment()">Continue / Pay</button>
+    </div>
+  </div>
+
+  <!-- Completed -->
+  <div class="completed" id="completed">
+    <div class="box">
+      ✅ Payment Completed!<br>
+      <span id="completedText"></span><br><br>
+      <button onclick="closeCompleted()">Go Back</button>
+    </div>
+  </div>
+
+<script>
+    let selectedCoins = 0;
+    let selectedPrice = 0;
+    let customCoins = "";
+
+    function selectCoins(coins, price, el) {
+      document.querySelectorAll('.coin-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedCoins = coins;
+      selectedPrice = price;
+    }
+
+    function openCustom() {
+      document.getElementById("customPopup").style.display = "flex";
+      customCoins = "";
+      document.getElementById("customAmount").innerText = 0;
+      document.getElementById("totalPrice").innerText = "0.00";
+    }
+
+    function addNumber(num, special) {
+      if (special === "000") customCoins += "000";
+      else customCoins += num;
+      let amount = parseInt(customCoins) || 0;
+      document.getElementById("customAmount").innerText = amount;
+      let price = (amount * 0.013).toFixed(2);
+      document.getElementById("totalPrice").innerText = price;
+      selectedCoins = amount;
+      selectedPrice = price;
+    }
+
+function backspace() {
+      customCoins = customCoins.slice(0, -1);
+      let amount = parseInt(customCoins) || 0;
+      document.getElementById("customAmount").innerText = amount;
+      let price = (amount * 0.013).toFixed(2);
+      document.getElementById("totalPrice").innerText = price;
+      selectedCoins = amount;
+      selectedPrice = price;
+    }
+
+    function confirmCustom() {
+      document.getElementById("customPopup").style.display = "none";
+      showPaymentPage();
+    }
+
+    function showPaymentPage() {
+      if (!selectedCoins) return alert("Please select or enter coins!");
+      document.getElementById("paymentPage").style.display = "flex";
+      let username = document.getElementById("username").value || "Unknown User";
+      document.getElementById("orderAccount").innerText = username;
+      document.getElementById("orderCoins").innerText = selectedCoins;
+      document.getElementById("orderPrice").innerText = selectedPrice;
+      document.getElementById("orderTotal").innerText = selectedPrice;
+
+ }
+
+    function continuePayment() {
+      document.getElementById("paymentPage").style.display = "none";
+      document.getElementById("processing").style.display = "flex";
+      document.getElementById("processingTotal").innerText = selectedPrice;
+      let totalSeconds = 5 * 60;
+      let timeLeft = totalSeconds;
+      let timer = document.getElementById("timer");
+      let countdown = setInterval(() => {
+        let minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        let seconds = String(timeLeft % 60).padStart(2, "0");
+        timer.innerText = `${minutes}:${seconds}`;
+        timeLeft--;
+        if (timeLeft === totalSeconds - 5) {
+          clearInterval(countdown);
+          document.getElementById("processing").style.display = "none";
+          document.getElementById("completed").style.display = "flex";
+          document.getElementById("completedText").innerText =
+            `${document.getElementById("username").value || "Unknown User"} has received ${selectedCoins} coins 🎉`;
+        }
+      }, 1000);
+    }
+
+    function closeCompleted() {
+      document.getElementById("completed").style.display = "none";
+    }
+  </script>
+
+</body>
+
+</html>
